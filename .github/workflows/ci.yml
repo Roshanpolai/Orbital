@@ -1,0 +1,79 @@
+name: TeamFlow AI CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: teamflow
+          POSTGRES_PASSWORD: teamflow_dev_password
+          POSTGRES_DB: teamflow
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U teamflow -d teamflow"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://teamflow:teamflow_dev_password@localhost:5432/teamflow?schema=public
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci_test_access_secret_at_least_32_chars
+      JWT_REFRESH_SECRET: ci_test_refresh_secret_at_least_32_chars
+      CLIENT_URL: http://localhost:5173
+      AI_PROVIDER: gemini
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install server dependencies
+        run: npm --prefix server ci
+
+      - name: Install client dependencies
+        run: npm --prefix client ci
+
+      - name: Generate Prisma client and push schema
+        run: |
+          npm --prefix server run prisma:generate
+          npx --prefix server prisma migrate deploy
+
+      - name: Run TypeScript type checks
+        run: npm run typecheck
+
+      - name: Run ESLint checks
+        run: npm run lint
+
+      - name: Run server integration tests
+        run: npm test
+
+      - name: Build server and client
+        run: |
+          npm run build:server
+          npm run build:client

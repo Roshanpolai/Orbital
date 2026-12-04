@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+dist/
+client/dist/
+server/dist/
+build/
+
+# Environment variables
+.env*
+!.env.example
+
+# Logs & uploads
+*.log
+npm-debug.log*
+server/uploads/*
+!server/uploads/.gitkeep
+
+# IDE & OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Prisma / SQLite
+server/prisma/*.db
+server/prisma/*.db-*
+
+# Cache & Coverage (Optional)
+.cache/
+coverage/
