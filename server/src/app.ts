@@ -7,20 +7,22 @@ import { env } from './config/env';
 import { openApiSpec } from './config/swagger';
 import apiRoutes from './routes';
 import { errorHandler } from './middleware/error.middleware';
-import { UPLOADS_DIR } from './middleware/upload.middleware';
 import { AppError } from './utils/appError';
 
 export function createApp() {
   const app = express();
 
-  const allowedOrigins = Array.from(
-    new Set([env.CLIENT_URL, 'http://localhost:5173', 'http://127.0.0.1:5173'])
-  );
+  // Respect X-Forwarded-* headers when deployed behind Nginx / Cloudflare / load balancers
+  app.set('trust proxy', 1);
+
+  const allowedOrigins =
+    env.NODE_ENV === 'production'
+      ? [env.CLIENT_URL]
+      : Array.from(new Set([env.CLIENT_URL, 'http://localhost:5173', 'http://127.0.0.1:5173']));
 
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
-      contentSecurityPolicy: false,
     })
   );
   app.use(
@@ -37,14 +39,19 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
-  // Serve interactive Swagger/OpenAPI docs
-  app.get('/api/docs.json', (_req, res) => {
-    res.json(openApiSpec);
-  });
-  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
-
-  // Serve uploaded task attachments
-  app.use('/api/uploads', express.static(UPLOADS_DIR));
+  // Serve interactive Swagger/OpenAPI docs in dev or when explicitly enabled
+  const docsEnabled = env.ENABLE_API_DOCS ?? env.NODE_ENV !== 'production';
+  if (docsEnabled) {
+    app.get('/api/docs.json', (_req, res) => {
+      res.json(openApiSpec);
+    });
+    app.use(
+      '/api/docs',
+      helmet({ contentSecurityPolicy: false }),
+      swaggerUi.serve,
+      swaggerUi.setup(openApiSpec)
+    );
+  }
 
   app.use('/api', apiRoutes);
 

@@ -12,10 +12,10 @@ interface TaskCardProps {
 }
 
 const PRIORITY_STYLES: Record<string, string> = {
-  LOW: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
-  MEDIUM: 'bg-blue-50 text-blue-700 border border-blue-200 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300',
-  HIGH: 'bg-orange-50 text-orange-700 border border-orange-200 dark:border-orange-900 dark:bg-orange-950/60 dark:text-orange-300',
-  URGENT: 'bg-rose-50 text-rose-700 border border-rose-200 dark:border-rose-900 dark:bg-rose-950/60 dark:text-rose-300',
+  LOW: 'bg-app-elevated text-app-muted',
+  MEDIUM: 'bg-sky-500/12 text-sky-600 dark:text-sky-300',
+  HIGH: 'bg-amber-500/12 text-amber-600 dark:text-amber-300',
+  URGENT: 'bg-rose-500/12 text-rose-600 dark:text-rose-300',
 };
 
 export function TaskCard({ task, canDrag, onSelect, isOverlay = false }: TaskCardProps) {
@@ -47,16 +47,16 @@ export function TaskCard({ task, canDrag, onSelect, isOverlay = false }: TaskCar
       ref={setNodeRef}
       style={style}
       onClick={() => onSelect(task)}
-      className={`group rounded-xl border bg-white p-3.5 shadow-sm transition-all cursor-pointer dark:bg-slate-900 ${
+      className={`group rounded-xl surface-card p-3.5 transition-all cursor-pointer ${
         isDragging
-          ? 'opacity-40 border-indigo-400'
-          : 'border-slate-200 hover:border-indigo-300 hover:shadow-md dark:border-slate-800 dark:hover:border-indigo-600'
-      } ${isOverlay ? 'shadow-xl ring-2 ring-indigo-500/40 rotate-1' : ''}`}
+          ? 'opacity-40 ring-2 ring-indigo-500/40'
+          : 'hover:-translate-y-0.5'
+      } ${isOverlay ? 'shadow-xl ring-2 ring-indigo-500/50 rotate-1' : ''}`}
     >
       <div className="flex items-start justify-between gap-2">
         <span
           className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-            PRIORITY_STYLES[task.priority] ?? 'bg-slate-100 text-slate-600'
+            PRIORITY_STYLES[task.priority] ?? 'bg-app-elevated text-app-muted'
           }`}
         >
           {task.priority}
@@ -68,7 +68,7 @@ export function TaskCard({ task, canDrag, onSelect, isOverlay = false }: TaskCar
             {...attributes}
             {...listeners}
             onClick={(e) => e.stopPropagation()}
-            className="rounded p-1 text-slate-300 hover:bg-slate-100 hover:text-slate-600 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300 cursor-grab active:cursor-grabbing"
+            className="touch-none rounded p-1.5 text-app-muted hover:bg-app-elevated hover:text-app-primary cursor-grab active:cursor-grabbing"
             aria-label="Drag task"
             title="Drag to move or reorder"
           >
@@ -77,40 +77,40 @@ export function TaskCard({ task, canDrag, onSelect, isOverlay = false }: TaskCar
         )}
       </div>
 
-      <h4 className="mt-2 text-sm font-semibold text-slate-900 dark:text-slate-100 leading-snug line-clamp-2">
+      <h4 className="mt-2 text-sm font-semibold text-app-primary leading-snug line-clamp-2">
         {task.title}
       </h4>
 
       {task.description && (
-        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+        <p className="mt-1 text-xs text-app-muted line-clamp-2">
           {task.description}
         </p>
       )}
 
       {task.blockedByTask && (
-        <div className="mt-2.5 inline-flex max-w-full items-center gap-1 rounded-md bg-amber-50 px-2 py-1 text-[11px] font-medium text-amber-800 border border-amber-200 dark:border-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+        <div className="mt-2.5 inline-flex max-w-full items-center gap-1 rounded-md bg-amber-500/10 px-2 py-1 text-[11px] font-medium text-amber-600 dark:text-amber-300">
           <Link2 className="h-3 w-3 shrink-0" />
           <span className="truncate">Blocked by: {task.blockedByTask.title}</span>
         </div>
       )}
 
-      <div className="mt-3 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+      <div className="mt-3 flex items-center justify-between pt-2 border-t border-app-subtle text-xs text-app-muted">
         <div className="flex items-center gap-2 min-w-0">
           {task.assignee ? (
             <div className="flex items-center gap-1.5 min-w-0" title={task.assignee.name}>
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-app-elevated text-[10px] font-bold text-app-primary">
                 {task.assignee.name.slice(0, 2).toUpperCase()}
               </div>
               <span className="truncate max-w-[90px]">{task.assignee.name}</span>
             </div>
           ) : (
-            <span className="text-slate-400">Unassigned</span>
+            <span className="text-app-muted">Unassigned</span>
           )}
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
           {task._count.comments > 0 && (
-            <span className="inline-flex items-center gap-1 text-slate-400">
+            <span className="inline-flex items-center gap-1 text-app-muted">
               <MessageSquare className="h-3.5 w-3.5" />
               {task._count.comments}
             </span>
@@ -118,7 +118,7 @@ export function TaskCard({ task, canDrag, onSelect, isOverlay = false }: TaskCar
           {task.dueDate && (
             <span
               className={`inline-flex items-center gap-1 ${
-                isOverdue ? 'font-semibold text-rose-600' : 'text-slate-400'
+                isOverdue ? 'font-semibold text-rose-500' : 'text-app-muted'
               }`}
             >
               {isOverdue ? (

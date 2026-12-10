@@ -81,6 +81,13 @@ erDiagram
 | `GOOGLE_CLIENT_ID` | `server/.env` | Google OAuth 2.0 Client ID | *(optional)* |
 | `GOOGLE_CLIENT_SECRET` | `server/.env` | Google OAuth 2.0 Client Secret | *(optional)* |
 | `GOOGLE_CALLBACK_URL` | `server/.env` | Google OAuth redirect URI | `http://localhost:5173/api/auth/google/callback` |
+| `SMTP_HOST` | `server/.env` | SMTP host for password reset emails | *(required in production)* |
+| `SMTP_PORT` | `server/.env` | SMTP port | `587` |
+| `SMTP_SECURE` | `server/.env` | Use TLS (`true` for port 465) | `false` |
+| `SMTP_USER` | `server/.env` | SMTP username | *(required in production)* |
+| `SMTP_PASS` | `server/.env` | SMTP password / app key | *(required in production)* |
+| `EMAIL_FROM` | `server/.env` | Sender display address | `TeamFlow AI <noreply@teamflow.ai>` |
+| `ENABLE_API_DOCS` | `server/.env` | Expose `/api/docs` Swagger UI | `true` in dev, `false` in prod |
 | `VITE_API_URL` | `client/.env` | Frontend API base URL | `/api` |
 
 ---

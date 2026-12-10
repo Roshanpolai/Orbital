@@ -14,16 +14,16 @@ import { TaskModal } from '../components/tasks/TaskModal';
 import { useAuth } from '../context/AuthContext';
 
 const STATUS_BADGE: Record<string, string> = {
-  TODO: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  IN_PROGRESS: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
-  DONE: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+  TODO: 'bg-app-elevated text-app-secondary',
+  IN_PROGRESS: 'bg-amber-500/12 text-amber-600 dark:text-amber-300',
+  DONE: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-300',
 };
 
 const PRIORITY_BADGE: Record<string, string> = {
-  LOW: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
-  MEDIUM: 'bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300',
-  HIGH: 'bg-orange-100 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300',
-  URGENT: 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+  LOW: 'bg-app-elevated text-app-muted',
+  MEDIUM: 'bg-sky-500/12 text-sky-600 dark:text-sky-300',
+  HIGH: 'bg-amber-500/12 text-amber-600 dark:text-amber-300',
+  URGENT: 'bg-rose-500/12 text-rose-600 dark:text-rose-300',
 };
 
 function DashboardContent({
@@ -80,7 +80,7 @@ function DashboardContent({
           <button
             type="button"
             onClick={openCreateWorkspace}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90"
           >
             <Plus className="h-4 w-4" />
             Create Workspace
@@ -103,7 +103,7 @@ function DashboardContent({
             <button
               type="button"
               onClick={openCreateProject}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90"
             >
               <FolderPlus className="h-4 w-4" />
               Create Project
@@ -126,26 +126,24 @@ function DashboardContent({
   return (
     <div className="space-y-6">
       {/* Workspace & Project Header */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex flex-col gap-4 rounded-2xl surface-card p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <span className="text-xs font-semibold uppercase tracking-wider text-app-muted">
               {selectedWorkspace.name}
             </span>
-            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+            <span className="rounded-full bg-app-elevated px-2.5 py-0.5 text-[10px] font-semibold text-app-secondary">
               {selectedWorkspace.role}
             </span>
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-600 dark:text-emerald-300">
               {selectedProject.status}
             </span>
           </div>
-          <h2 className="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white">
+          <h2 className="mt-1.5 text-2xl font-bold tracking-tight text-app-primary">
             {selectedProject.name}
           </h2>
           {selectedProject.description && (
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-              {selectedProject.description}
-            </p>
+            <p className="mt-1 text-sm text-app-muted max-w-2xl">{selectedProject.description}</p>
           )}
         </div>
 
@@ -154,7 +152,7 @@ function DashboardContent({
             <button
               type="button"
               onClick={() => setNewTaskOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-app-elevated px-3.5 py-2 text-sm font-semibold text-app-primary hover:opacity-90 transition-opacity"
             >
               <Plus className="h-4 w-4" />
               New Task
@@ -162,7 +160,7 @@ function DashboardContent({
           )}
           <Link
             to={`/projects/${selectedProject.id}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 shadow-sm transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg shadow-sm hover:opacity-90 transition-opacity"
           >
             Open Kanban Board
             <ArrowRight className="h-4 w-4" />
@@ -181,19 +179,19 @@ function DashboardContent({
 
       {/* Main Grid: Recent Tasks + Embedded AI Assistant Panel */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-2 rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900 flex flex-col">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 px-5 py-4">
+        <div className="lg:col-span-2 rounded-xl surface-card flex flex-col">
+          <div className="flex items-center justify-between border-b border-app-subtle px-5 py-4">
             <div>
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+              <h3 className="text-base font-semibold tracking-tight text-app-primary">
                 Recent Project Tasks
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-app-muted">
                 Live snapshot • {summary.completionPercentage}% completed overall
               </p>
             </div>
             <Link
               to={`/projects/${selectedProject.id}`}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+              className="text-xs font-semibold text-app-secondary hover:text-app-primary"
             >
               View board →
             </Link>
@@ -207,13 +205,13 @@ function DashboardContent({
             </div>
           ) : !analytics || analytics.recentTasks.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400 mb-3">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-app-elevated text-app-primary mb-3">
                 <ListChecks className="h-5 w-5" />
               </div>
-              <p className="text-sm font-semibold text-slate-900 dark:text-white">
+              <p className="text-sm font-semibold text-app-primary">
                 No tasks in {selectedProject.name} yet
               </p>
-              <p className="mt-1 max-w-sm text-xs text-slate-500 dark:text-slate-400">
+              <p className="mt-1 max-w-sm text-xs text-app-muted">
                 Add your first task or extract action items from meeting notes using the AI
                 Assistant.
               </p>
@@ -221,7 +219,7 @@ function DashboardContent({
                 <button
                   type="button"
                   onClick={() => setNewTaskOpen(true)}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-app-accent px-4 py-2 text-xs font-semibold text-app-accent-fg hover:opacity-90"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Create First Task
@@ -229,18 +227,16 @@ function DashboardContent({
               )}
             </div>
           ) : (
-            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+            <ul className="divide-y divide-app-subtle">
               {analytics.recentTasks.map((task) => (
                 <li key={task.id}>
                   <Link
                     to={`/projects/${selectedProject.id}`}
-                    className="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+                    className="flex flex-col gap-2 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between hover:bg-app-elevated/60 transition-colors"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
-                        {task.title}
-                      </p>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <p className="truncate text-sm font-medium text-app-primary">{task.title}</p>
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-app-muted">
                         <span>Assignee: {task.assignee?.name ?? 'Unassigned'}</span>
                         {task.dueDate && (
                           <span className="inline-flex items-center gap-1">
@@ -253,14 +249,14 @@ function DashboardContent({
                     <div className="flex items-center gap-2 shrink-0">
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                          PRIORITY_BADGE[task.priority] ?? 'bg-slate-100 text-slate-700'
+                          PRIORITY_BADGE[task.priority] ?? 'bg-app-elevated text-app-secondary'
                         }`}
                       >
                         {task.priority}
                       </span>
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                          STATUS_BADGE[task.status] ?? 'bg-slate-100 text-slate-700'
+                          STATUS_BADGE[task.status] ?? 'bg-app-elevated text-app-secondary'
                         }`}
                       >
                         {task.status.replace('_', ' ')}

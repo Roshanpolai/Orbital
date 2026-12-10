@@ -32,12 +32,12 @@ export function GoogleCallbackPage() {
   }, [completeOAuthLogin, navigate, showToast]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-app-base px-4">
       <div className="flex flex-col items-center gap-3 text-center">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white animate-pulse">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-app-accent text-app-accent-fg animate-pulse">
           <Sparkles className="h-6 w-6" />
         </div>
-        <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+        <p className="text-sm font-medium text-app-secondary">
           Completing Google sign-in...
         </p>
       </div>

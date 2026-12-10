@@ -35,9 +35,9 @@ export function ProfilePage() {
     <AppLayout title="Profile Settings">
       {() => (
         <div className="mx-auto max-w-2xl">
-          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Your Profile</h2>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <div className="rounded-xl surface-card p-5 sm:p-6">
+            <h2 className="text-lg font-semibold text-app-primary">Your Profile</h2>
+            <p className="mt-1 text-sm text-app-muted">
               Manage your display name and profile picture across workspaces.
             </p>
 
@@ -45,7 +45,7 @@ export function ProfilePage() {
               <div>
                 <label
                   htmlFor="profile-email"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  className="block text-sm font-medium text-app-secondary"
                 >
                   Email address
                 </label>
@@ -54,14 +54,14 @@ export function ProfilePage() {
                   type="email"
                   disabled
                   value={user?.email || ''}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-500 cursor-not-allowed dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
+                  className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-muted cursor-not-allowed"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="profile-name"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  className="block text-sm font-medium text-app-secondary"
                 >
                   Full name
                 </label>
@@ -72,14 +72,14 @@ export function ProfilePage() {
                   minLength={2}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary focus:border-app-strong focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="profile-avatar"
-                  className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                  className="block text-sm font-medium text-app-secondary"
                 >
                   Avatar URL (optional)
                 </label>
@@ -89,7 +89,7 @@ export function ProfilePage() {
                   value={avatarUrl}
                   onChange={(e) => setAvatarUrl(e.target.value)}
                   placeholder="https://example.com/avatar.png"
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary placeholder:text-app-muted focus:border-app-strong focus:outline-none"
                 />
               </div>
 
@@ -97,7 +97,7 @@ export function ProfilePage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90 disabled:opacity-60 transition-all"
                 >
                   <Save className="h-4 w-4" />
                   {saving ? 'Saving...' : 'Save changes'}

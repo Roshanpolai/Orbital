@@ -108,3 +108,10 @@ export async function fetchTaskActivityApi(taskId: string) {
   }>(`/tasks/${taskId}/activity`);
   return res.data.activities;
 }
+
+export async function downloadTaskAttachmentApi(taskId: string, filename: string) {
+  const res = await apiClient.get<Blob>(`/tasks/${taskId}/attachments/${filename}`, {
+    responseType: 'blob',
+  });
+  return res.data;
+}

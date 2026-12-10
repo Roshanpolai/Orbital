@@ -1,9 +1,11 @@
 import crypto from 'crypto';
 import { prisma } from '../config/prisma';
 import { env } from '../config/env';
+import { redis } from '../config/redis';
 import { AppError } from '../utils/appError';
 import { hashPassword, verifyPassword } from '../utils/password';
 import { signAccessToken, signRefreshToken, verifyRefreshToken } from '../utils/jwt';
+import { sendPasswordResetEmail } from './email.service';
 
 const safeUserSelect = {
   id: true,
@@ -82,7 +84,26 @@ export async function loginUser(input: { email: string; password: string }) {
   return { user, accessToken, refreshToken };
 }
 
+export async function revokeRefreshToken(refreshToken: string) {
+  if (redis.status !== 'ready') return;
+  try {
+    const tokenHash = hashToken(refreshToken);
+    // Keep revocation entry for 7 days (matching refresh token lifetime)
+    await redis.set(`revoked:refresh:${tokenHash}`, '1', 'EX', 7 * 24 * 60 * 60);
+  } catch (err) {
+    console.warn('Failed to revoke refresh token in Redis:', err instanceof Error ? err.message : err);
+  }
+}
+
 export async function refreshAccessToken(refreshToken: string) {
+  if (redis.status === 'ready') {
+    const tokenHash = hashToken(refreshToken);
+    const revoked = await redis.get(`revoked:refresh:${tokenHash}`);
+    if (revoked) {
+      throw new AppError(401, 'INVALID_REFRESH_TOKEN', 'Refresh token has been revoked');
+    }
+  }
+
   let payload;
   try {
     payload = verifyRefreshToken(refreshToken);
@@ -130,8 +151,10 @@ export async function requestPasswordReset(email: string) {
     },
   });
 
+  const resetUrl = `${env.CLIENT_URL}/reset-password?token=${rawToken}`;
+  await sendPasswordResetEmail(user.email, resetUrl);
+
   if (env.NODE_ENV === 'development') {
-    const resetUrl = `${env.CLIENT_URL}/reset-password?token=${rawToken}`;
     console.log(`[DEV Password Reset] ${user.email}: ${resetUrl}`);
     return {
       ...baseResponse,

@@ -122,4 +122,26 @@ describe('Auth & Profile API', () => {
     expect(pwRes.status).toBe(401);
     expect(pwRes.body.error.code).toBe('GOOGLE_AUTH_ONLY');
   });
+
+  it('revokes refresh token on logout so it cannot be reused', async () => {
+    const agent = request.agent(app);
+    const loginRes = await agent.post('/api/auth/login').send({ email, password });
+    expect(loginRes.status).toBe(200);
+    expect(loginRes.headers['x-ratelimit-limit']).toBeDefined();
+
+    const refreshBefore = await agent.post('/api/auth/refresh');
+    expect(refreshBefore.status).toBe(200);
+    expect(typeof refreshBefore.body.accessToken).toBe('string');
+
+    const logoutRes = await agent.post('/api/auth/logout');
+    expect(logoutRes.status).toBe(200);
+
+    // Replay the original refresh cookie manually to verify Redis revocation
+    const setCookie = loginRes.headers['set-cookie'];
+    const rawCookie = Array.isArray(setCookie) ? setCookie[0] : setCookie;
+    const replayRes = await request(app)
+      .post('/api/auth/refresh')
+      .set('Cookie', rawCookie ? [rawCookie.split(';')[0]!] : []);
+    expect(replayRes.status).toBe(401);
+  });
 });

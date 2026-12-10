@@ -1,17 +1,23 @@
+import fs from 'fs';
+import path from 'path';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
 import { prisma } from '../src/config/prisma';
+import { UPLOADS_DIR } from '../src/middleware/upload.middleware';
 
 const app = createApp();
 
 describe('Task CRUD, Filtering, Pagination & Audit Trail', () => {
   const stamp = Date.now();
   const email = `tasks-test-${stamp}@teamflow.dev`;
+  const outsiderEmail = `tasks-outsider-${stamp}@teamflow.dev`;
   let token = '';
+  let outsiderToken = '';
   let workspaceId = '';
   let projectId = '';
   let taskId = '';
+  const uploadedFiles: string[] = [];
 
   beforeAll(async () => {
     const authRes = await request(app).post('/api/auth/register').send({
@@ -20,6 +26,13 @@ describe('Task CRUD, Filtering, Pagination & Audit Trail', () => {
       password: 'Password123!',
     });
     token = authRes.body.accessToken;
+
+    const outsiderRes = await request(app).post('/api/auth/register').send({
+      name: 'Outsider User',
+      email: outsiderEmail,
+      password: 'Password123!',
+    });
+    outsiderToken = outsiderRes.body.accessToken;
 
     const wsRes = await request(app)
       .post('/api/workspaces')
@@ -35,10 +48,16 @@ describe('Task CRUD, Filtering, Pagination & Audit Trail', () => {
   });
 
   afterAll(async () => {
+    for (const filename of uploadedFiles) {
+      const fullPath = path.join(UPLOADS_DIR, filename);
+      if (fs.existsSync(fullPath)) {
+        fs.unlinkSync(fullPath);
+      }
+    }
     if (workspaceId) {
       await prisma.workspace.deleteMany({ where: { id: workspaceId } });
     }
-    await prisma.user.deleteMany({ where: { email } });
+    await prisma.user.deleteMany({ where: { email: { in: [email, outsiderEmail] } } });
   });
 
   it('creates tasks, filters by search/priority/overdue, and paginates', async () => {
@@ -108,5 +127,38 @@ describe('Task CRUD, Filtering, Pagination & Audit Trail', () => {
       .get(`/api/projects/${projectId}/activity`)
       .set('Authorization', `Bearer ${token}`);
     expect(activityRes.body.activities[0].action).toBe('TASK_DELETED');
+  });
+
+  it('uploads an attachment and enforces RBAC on attachment download', async () => {
+    const createRes = await request(app)
+      .post('/api/tasks')
+      .set('Authorization', `Bearer ${token}`)
+      .send({ projectId, title: 'Attachment RBAC Task' });
+    expect(createRes.status).toBe(201);
+    const attTaskId = createRes.body.task.id as string;
+
+    const uploadRes = await request(app)
+      .post(`/api/tasks/${attTaskId}/attachments`)
+      .set('Authorization', `Bearer ${token}`)
+      .attach('file', Buffer.from('confidential-spec'), 'spec.txt');
+    expect(uploadRes.status).toBe(201);
+    const filename = uploadRes.body.attachment.filename as string;
+    uploadedFiles.push(filename);
+
+    const unauthDownload = await request(app).get(
+      `/api/tasks/${attTaskId}/attachments/${filename}`
+    );
+    expect(unauthDownload.status).toBe(401);
+
+    const outsiderDownload = await request(app)
+      .get(`/api/tasks/${attTaskId}/attachments/${filename}`)
+      .set('Authorization', `Bearer ${outsiderToken}`);
+    expect(outsiderDownload.status).toBe(403);
+
+    const memberDownload = await request(app)
+      .get(`/api/tasks/${attTaskId}/attachments/${filename}`)
+      .set('Authorization', `Bearer ${token}`);
+    expect(memberDownload.status).toBe(200);
+    expect(memberDownload.text).toBe('confidential-spec');
   });
 });

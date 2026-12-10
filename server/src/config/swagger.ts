@@ -267,6 +267,17 @@ export const openApiSpec = {
         responses: { 201: { description: 'Attachment uploaded' } },
       },
     },
+    '/tasks/{id}/attachments/{filename}': {
+      get: {
+        tags: ['Tasks, Comments & Activity'],
+        summary: 'Download RBAC-protected task attachment',
+        parameters: [
+          { name: 'id', in: 'path', required: true, schema: { type: 'string', format: 'uuid' } },
+          { name: 'filename', in: 'path', required: true, schema: { type: 'string' } },
+        ],
+        responses: { 200: { description: 'Attachment file stream' }, 403: { description: 'Forbidden' } },
+      },
+    },
     '/projects/{projectId}/activity': {
       get: {
         tags: ['Tasks, Comments & Activity'],

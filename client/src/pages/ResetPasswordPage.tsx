@@ -4,7 +4,6 @@ import { KeyRound } from 'lucide-react';
 import { resetPasswordApi } from '../api/auth.api';
 import { getErrorMessage } from '../api/client';
 import { PasswordInput } from '../components/common/PasswordInput';
-import { ThemeToggle } from '../components/common/ThemeToggle';
 import { useToast } from '../context/ToastContext';
 
 export function ResetPasswordPage() {
@@ -12,7 +11,7 @@ export function ResetPasswordPage() {
   const navigate = useNavigate();
   const { showToast } = useToast();
 
-  const [token, setToken] = useState(searchParams.get('token') || '');
+  const token = searchParams.get('token') || '';
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
@@ -31,32 +30,28 @@ export function ResetPasswordPage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 px-4 py-12 transition-colors">
-      <div className="absolute right-4 top-4">
-        <ThemeToggle />
-      </div>
-
+    <div className="min-h-screen flex items-center justify-center bg-app-base px-4 py-12 transition-colors">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-app-accent text-app-accent-fg shadow-sm">
             <KeyRound className="h-6 w-6" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-app-primary">
             Choose a new password
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Enter your reset token and a new password.
+          <p className="mt-1 text-sm text-app-muted">
+            Enter a new password.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4 dark:border-slate-800 dark:bg-slate-900"
+          className="rounded-2xl surface-card p-6 space-y-4"
         >
-          <div>
+          {/* <div>
             <label
               htmlFor="token"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              className="block text-sm font-medium text-app-secondary"
             >
               Reset token
             </label>
@@ -67,14 +62,14 @@ export function ResetPasswordPage() {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder="Paste your reset token"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+              className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary focus:border-app-strong focus:outline-none"
             />
-          </div>
+          </div> */}
 
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              className="block text-sm font-medium text-app-secondary"
             >
               New password
             </label>
@@ -91,15 +86,15 @@ export function ResetPasswordPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition-colors"
+            className="w-full rounded-lg bg-app-accent px-4 py-2.5 text-sm font-semibold text-app-accent-fg hover:opacity-90 disabled:opacity-60 transition-all"
           >
             {submitting ? 'Updating password...' : 'Update password'}
           </button>
 
-          <p className="text-center text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-center text-sm text-app-muted">
             <Link
               to="/login"
-              className="font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+              className="font-semibold text-app-primary hover:underline"
             >
               Return to Sign in
             </Link>

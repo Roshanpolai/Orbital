@@ -1,9 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
-import { ThemeProvider } from './context/ThemeContext';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { ToastProvider } from './context/ToastContext';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -25,6 +26,21 @@ const queryClient = new QueryClient({
   },
 });
 
+function RouteThemeSync() {
+  const { pathname } = useLocation();
+  const { theme } = useTheme();
+
+  useEffect(() => {
+    // Public home page is strictly Light theme; workspace routes respect saved Light/Dark preference
+    const effectiveTheme = pathname === '/' ? 'light' : theme;
+    const root = document.documentElement;
+    root.setAttribute('data-theme', effectiveTheme);
+    root.classList.toggle('dark', effectiveTheme === 'dark');
+  }, [pathname, theme]);
+
+  return null;
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -35,6 +51,7 @@ export function App() {
               <BrowserRouter
                 future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
               >
+                <RouteThemeSync />
                 <Routes>
                   <Route path="/" element={<LandingPage />} />
                   <Route path="/login" element={<LoginPage />} />

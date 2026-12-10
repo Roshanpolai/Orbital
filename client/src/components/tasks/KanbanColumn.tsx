@@ -32,17 +32,17 @@ export function KanbanColumn({
   return (
     <div
       ref={setNodeRef}
-      className={`flex flex-col rounded-2xl border bg-slate-100/70 p-3.5 min-h-[420px] transition-colors dark:bg-slate-900/70 ${
+      className={`flex flex-col rounded-2xl p-3.5 min-h-[220px] lg:min-h-[420px] transition-colors ${
         isOver
-          ? 'border-indigo-400 bg-indigo-50/40 dark:border-indigo-500 dark:bg-indigo-950/30'
-          : 'border-slate-200 dark:border-slate-800'
+          ? 'bg-app-elevated ring-2 ring-indigo-500/40'
+          : 'bg-app-sidebar shadow-sm'
       }`}
     >
       <div className="flex items-center justify-between mb-3 px-1">
         <div className="flex items-center gap-2">
           <span className={`h-2.5 w-2.5 rounded-full ${accentClass}`} />
-          <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</h3>
-          <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-slate-600 border border-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+          <h3 className="text-sm font-semibold text-app-primary">{title}</h3>
+          <span className="rounded-full bg-app-elevated px-2 py-0.5 text-xs font-semibold text-app-secondary">
             {tasks.length}
           </span>
         </div>
@@ -51,7 +51,7 @@ export function KanbanColumn({
           <button
             type="button"
             onClick={() => onAddTaskInColumn(status)}
-            className="rounded-md p-1 text-slate-500 hover:bg-white hover:text-indigo-600 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-indigo-400 transition-colors"
+            className="rounded-md p-1 text-app-muted hover:bg-app-elevated hover:text-app-primary transition-colors"
             title={`Add task to ${title}`}
           >
             <Plus className="h-4 w-4" />
@@ -62,7 +62,7 @@ export function KanbanColumn({
       <SortableContext items={tasks.map((t) => t.id)} strategy={verticalListSortingStrategy}>
         <div className="flex-1 space-y-2.5">
           {tasks.length === 0 ? (
-            <div className="flex h-28 items-center justify-center rounded-xl border border-dashed border-slate-300 text-xs text-slate-400 dark:border-slate-700">
+            <div className="flex h-24 items-center justify-center rounded-xl bg-app-base/60 text-xs text-app-muted">
               Drop tasks here
             </div>
           ) : (

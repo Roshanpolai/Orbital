@@ -29,7 +29,7 @@ export function GoogleAuthButton({ label = 'Continue with Google' }: { label?: s
     <button
       type="button"
       onClick={handleGoogleClick}
-      className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700 transition-colors"
+      className="flex w-full items-center justify-center gap-2.5 rounded-lg border border-app-subtle bg-app-elevated px-4 py-2.5 text-sm font-semibold text-app-primary hover:opacity-90 transition-opacity"
     >
       <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
         <path

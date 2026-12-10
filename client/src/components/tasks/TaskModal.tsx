@@ -17,6 +17,7 @@ import {
   createTaskApi,
   createTaskCommentApi,
   deleteTaskApi,
+  downloadTaskAttachmentApi,
   fetchTaskActivityApi,
   fetchTaskCommentsApi,
   updateTaskApi,
@@ -231,19 +232,37 @@ function TaskModalBody({
     e.target.value = '';
   };
 
+  const handleOpenAttachment = async (file: TaskAttachment) => {
+    if (!task) return;
+    try {
+      const blob = await downloadTaskAttachmentApi(task.id, file.filename);
+      const objectUrl = URL.createObjectURL(blob);
+      const popup = window.open(objectUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) {
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = file.originalName;
+        link.click();
+      }
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
+    } catch (err) {
+      showToast('error', getErrorMessage(err, 'Failed to download attachment'));
+    }
+  };
+
   const availableBlockers = allProjectTasks.filter((t) => t.id !== task?.id);
 
   return (
     <>
       {isEditing && (
-        <div className="mb-5 flex gap-1 border-b border-slate-200 dark:border-slate-800">
+        <div className="mb-5 flex gap-1 border-b border-app-subtle overflow-x-auto no-scrollbar whitespace-nowrap">
           <button
             type="button"
             onClick={() => setActiveTab('details')}
             className={`border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
               activeTab === 'details'
-                ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-app-primary text-app-primary'
+                : 'border-transparent text-app-muted hover:text-app-primary'
             }`}
           >
             Details
@@ -253,8 +272,8 @@ function TaskModalBody({
             onClick={() => setActiveTab('comments')}
             className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
               activeTab === 'comments'
-                ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-app-primary text-app-primary'
+                : 'border-transparent text-app-muted hover:text-app-primary'
             }`}
           >
             <MessageSquare className="h-4 w-4" />
@@ -265,8 +284,8 @@ function TaskModalBody({
             onClick={() => setActiveTab('activity')}
             className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
               activeTab === 'activity'
-                ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-app-primary text-app-primary'
+                : 'border-transparent text-app-muted hover:text-app-primary'
             }`}
           >
             <Activity className="h-4 w-4" />
@@ -278,7 +297,7 @@ function TaskModalBody({
       {activeTab === 'details' && (
         <form onSubmit={handleSubmit} className="space-y-4">
           {!canSave && (
-            <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-200">
+            <div className="flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
               <Lock className="h-4 w-4 shrink-0" />
               <span>
                 {userRole === 'VIEWER'
@@ -291,7 +310,7 @@ function TaskModalBody({
           <div>
             <label
               htmlFor="task-title"
-              className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+              className="block text-sm font-medium text-app-secondary"
             >
               Title
             </label>
@@ -304,7 +323,7 @@ function TaskModalBody({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Build REST API pagination"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:disabled:bg-slate-800/50"
+              className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary placeholder:text-app-muted disabled:opacity-60 focus:border-app-strong focus:outline-none"
             />
           </div>
 
@@ -312,7 +331,7 @@ function TaskModalBody({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="task-desc"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-app-secondary"
               >
                 Description
               </label>
@@ -321,7 +340,7 @@ function TaskModalBody({
                   type="button"
                   disabled={title.trim().length < 2 || aiDescriptionMutation.isPending}
                   onClick={() => aiDescriptionMutation.mutate()}
-                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-indigo-600 hover:bg-indigo-50 disabled:opacity-50 dark:text-indigo-400 dark:hover:bg-indigo-950/60"
+                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-app-ai hover:bg-app-elevated disabled:opacity-50"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
                   {aiDescriptionMutation.isPending
@@ -337,7 +356,7 @@ function TaskModalBody({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Add clear acceptance criteria or implementation notes..."
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:disabled:bg-slate-800/50"
+              className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary placeholder:text-app-muted disabled:opacity-60 focus:border-app-strong focus:outline-none"
             />
           </div>
 
@@ -345,7 +364,7 @@ function TaskModalBody({
             <div>
               <label
                 htmlFor="task-status"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-app-secondary"
               >
                 Status
               </label>
@@ -354,7 +373,7 @@ function TaskModalBody({
                 disabled={!canSave}
                 value={status}
                 onChange={(e) => setStatus(e.target.value as TaskStatus)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary disabled:opacity-60 focus:border-app-strong focus:outline-none"
               >
                 <option value="TODO">To Do</option>
                 <option value="IN_PROGRESS">In Progress</option>
@@ -365,7 +384,7 @@ function TaskModalBody({
             <div>
               <label
                 htmlFor="task-priority"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-app-secondary"
               >
                 Priority
               </label>
@@ -374,7 +393,7 @@ function TaskModalBody({
                 disabled={!canSave}
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as TaskPriority)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary disabled:opacity-60 focus:border-app-strong focus:outline-none"
               >
                 <option value="LOW">Low</option>
                 <option value="MEDIUM">Medium</option>
@@ -388,7 +407,7 @@ function TaskModalBody({
             <div>
               <label
                 htmlFor="task-assignee"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-app-secondary"
               >
                 Assignee
               </label>
@@ -397,7 +416,7 @@ function TaskModalBody({
                 disabled={!canSave || !canChangeAssignee}
                 value={assigneeId}
                 onChange={(e) => setAssigneeId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary disabled:opacity-60 focus:border-app-strong focus:outline-none"
               >
                 <option value="">Unassigned</option>
                 {members.map((m) => (
@@ -411,7 +430,7 @@ function TaskModalBody({
             <div>
               <label
                 htmlFor="task-blocker"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-app-secondary"
               >
                 Blocked by (optional dependency)
               </label>
@@ -420,7 +439,7 @@ function TaskModalBody({
                 disabled={!canSave}
                 value={blockedByTaskId}
                 onChange={(e) => setBlockedByTaskId(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary disabled:opacity-60 focus:border-app-strong focus:outline-none"
               >
                 <option value="">None</option>
                 {availableBlockers.map((t) => (
@@ -436,7 +455,7 @@ function TaskModalBody({
             <div>
               <label
                 htmlFor="task-start"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-app-secondary"
               >
                 Start date
               </label>
@@ -446,14 +465,14 @@ function TaskModalBody({
                 disabled={!canSave}
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary disabled:opacity-60 focus:border-app-strong focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="task-due"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+                className="block text-sm font-medium text-app-secondary"
               >
                 Due date
               </label>
@@ -463,18 +482,18 @@ function TaskModalBody({
                 disabled={!canSave}
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 disabled:bg-slate-100 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary disabled:opacity-60 focus:border-app-strong focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex items-center justify-between pt-3 border-t border-app-subtle">
             {canDelete ? (
               <button
                 type="button"
                 onClick={handleDelete}
                 disabled={deleteMutation.isPending}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-60 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 disabled:opacity-60"
               >
                 <Trash2 className="h-4 w-4" />
                 Delete task
@@ -487,7 +506,7 @@ function TaskModalBody({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="rounded-lg border border-app-subtle px-4 py-2 text-sm font-medium text-app-secondary hover:bg-app-elevated"
               >
                 {canSave ? 'Cancel' : 'Close'}
               </button>
@@ -495,7 +514,7 @@ function TaskModalBody({
                 <button
                   type="submit"
                   disabled={saveMutation.isPending}
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                  className="rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90 disabled:opacity-60 transition-all"
                 >
                   {saveMutation.isPending
                     ? 'Saving...'
@@ -511,14 +530,14 @@ function TaskModalBody({
 
       {isEditing && activeTab === 'comments' && (
         <div className="space-y-6">
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3 dark:border-slate-700 dark:bg-slate-800">
+          <div className="rounded-xl border border-app-subtle bg-app-elevated p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-                <Paperclip className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+              <div className="flex items-center gap-2 text-sm font-semibold text-app-primary">
+                <Paperclip className="h-4 w-4 text-app-ai" />
                 Attachments ({localAttachments.length})
               </div>
               {isContributor && (
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-indigo-200 bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-50 dark:border-indigo-800 dark:bg-slate-900 dark:text-indigo-300">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-app-subtle bg-app-surface px-3 py-1.5 text-xs font-semibold text-app-primary hover:border-app-strong transition-colors">
                   <Upload className="h-3.5 w-3.5" />
                   {uploadMutation.isPending ? 'Uploading...' : 'Attach File'}
                   <input
@@ -532,7 +551,7 @@ function TaskModalBody({
             </div>
 
             {localAttachments.length === 0 ? (
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-app-muted">
                 No files attached yet (max 5 MB: PNG, JPG, PDF, TXT, MD, CSV, DOCX, ZIP).
               </p>
             ) : (
@@ -540,25 +559,24 @@ function TaskModalBody({
                 {localAttachments.map((file) => (
                   <li
                     key={file.id}
-                    className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-900"
+                    className="flex items-center justify-between rounded-lg border border-app-subtle bg-app-surface px-3 py-2 text-xs"
                   >
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-slate-800 dark:text-slate-100">
+                      <p className="truncate font-medium text-app-primary">
                         {file.originalName}
                       </p>
-                      <p className="text-slate-400">
+                      <p className="text-app-muted">
                         {formatFileSize(file.size)} • uploaded by {file.uploadedByName}
                       </p>
                     </div>
-                    <a
-                      href={file.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 shrink-0 ml-3"
+                    <button
+                      type="button"
+                      onClick={() => handleOpenAttachment(file)}
+                      className="inline-flex items-center gap-1 font-semibold text-app-primary hover:underline shrink-0 ml-3"
                     >
                       Open
                       <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -566,14 +584,14 @@ function TaskModalBody({
           </div>
 
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Discussion</h4>
+            <h4 className="text-sm font-semibold text-app-primary">Discussion</h4>
             {isLoadingComments ? (
               <div className="space-y-2">
                 <Skeleton className="h-14 w-full" />
                 <Skeleton className="h-14 w-full" />
               </div>
             ) : comments.length === 0 ? (
-              <p className="rounded-lg border border-dashed border-slate-200 py-6 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
+              <p className="rounded-lg border border-dashed border-app-subtle py-6 text-center text-xs text-app-muted">
                 No comments yet. Mention teammates with @Name (e.g. @Priya) to notify them!
               </p>
             ) : (
@@ -581,17 +599,17 @@ function TaskModalBody({
                 {comments.map((comment) => (
                   <li
                     key={comment.id}
-                    className="rounded-xl border border-slate-200 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+                    className="rounded-xl border border-app-subtle bg-app-elevated p-3 text-sm"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="font-semibold text-slate-900 dark:text-white">
+                      <span className="font-semibold text-app-primary">
                         {comment.author.name}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-app-muted">
                         {new Date(comment.createdAt).toLocaleString()}
                       </span>
                     </div>
-                    <p className="mt-1 text-slate-700 dark:text-slate-300 whitespace-pre-wrap">
+                    <p className="mt-1 text-app-secondary whitespace-pre-wrap">
                       {comment.body}
                     </p>
                   </li>
@@ -606,12 +624,12 @@ function TaskModalBody({
                   value={commentBody}
                   onChange={(e) => setCommentBody(e.target.value)}
                   placeholder="Write a comment... Tip: use @Rahul or @Priya to mention"
-                  className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="flex-1 rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary placeholder:text-app-muted focus:border-app-strong focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={commentMutation.isPending || !commentBody.trim()}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90 disabled:opacity-60"
                 >
                   <Send className="h-4 w-4" />
                   Send
@@ -631,20 +649,20 @@ function TaskModalBody({
               <Skeleton className="h-12 w-full" />
             </div>
           ) : activities.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+            <p className="rounded-lg border border-dashed border-app-subtle py-8 text-center text-sm text-app-muted">
               No activity recorded for this task yet.
             </p>
           ) : (
-            <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-80 overflow-y-auto">
+            <ul className="divide-y divide-app-subtle max-h-80 overflow-y-auto">
               {activities.map((item) => (
                 <li key={item.id} className="py-3 flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm text-slate-800 dark:text-slate-200">{item.summary}</p>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="text-sm text-app-primary">{item.summary}</p>
+                    <p className="mt-0.5 text-xs text-app-muted">
                       {new Date(item.createdAt).toLocaleString()}
                     </p>
                   </div>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300 shrink-0">
+                  <span className="rounded bg-app-elevated border border-app-subtle px-2 py-0.5 text-[10px] font-semibold text-app-secondary shrink-0">
                     {item.action}
                   </span>
                 </li>

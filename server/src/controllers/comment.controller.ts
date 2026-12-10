@@ -49,6 +49,23 @@ export async function uploadAttachment(req: Request, res: Response, next: NextFu
   }
 }
 
+export async function downloadAttachment(req: Request, res: Response, next: NextFunction) {
+  try {
+    const taskId = req.params.id as string;
+    const filename = req.params.filename as string;
+    const file = await commentService.getTaskAttachmentFile(taskId, filename);
+
+    res.setHeader('Content-Type', file.mimeType);
+    res.setHeader(
+      'Content-Disposition',
+      `inline; filename="${file.originalName.replace(/"/g, '')}"`
+    );
+    res.sendFile(file.filePath);
+  } catch (error) {
+    next(error);
+  }
+}
+
 export async function getTaskActivity(req: Request, res: Response, next: NextFunction) {
   try {
     const taskId = req.params.id as string;

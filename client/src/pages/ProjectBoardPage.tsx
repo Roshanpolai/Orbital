@@ -33,16 +33,16 @@ import { PaginationMeta, Task, TaskPriority, TaskStatus } from '../types';
 type ViewMode = 'board' | 'list' | 'activity';
 
 const STATUS_BADGE: Record<TaskStatus, string> = {
-  TODO: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-  IN_PROGRESS: 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300',
-  DONE: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+  TODO: 'bg-app-elevated text-app-secondary',
+  IN_PROGRESS: 'bg-amber-500/12 text-amber-600 dark:text-amber-300',
+  DONE: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-300',
 };
 
 const PRIORITY_BADGE: Record<TaskPriority, string> = {
-  LOW: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300',
-  MEDIUM: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300',
-  HIGH: 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300',
-  URGENT: 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300',
+  LOW: 'bg-app-elevated text-app-muted',
+  MEDIUM: 'bg-sky-500/12 text-sky-600 dark:text-sky-300',
+  HIGH: 'bg-amber-500/12 text-amber-600 dark:text-amber-300',
+  URGENT: 'bg-rose-500/12 text-rose-600 dark:text-rose-300',
 };
 
 function computeOptimisticTasks(
@@ -203,7 +203,7 @@ function ProjectBoardContent({
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90"
           >
             Back to Dashboard
           </button>
@@ -226,17 +226,17 @@ function ProjectBoardContent({
       {/* Project Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-app-ai">
             {project.workspaceName} • {project.role}
           </p>
           <div className="mt-1 flex items-center gap-3">
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{project.name}</h2>
-            <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <h2 className="text-2xl font-bold tracking-tight text-app-primary">{project.name}</h2>
+            <span className="rounded-full bg-emerald-500/12 px-2.5 py-0.5 text-xs font-semibold text-emerald-600 dark:text-emerald-300">
               {project.status}
             </span>
           </div>
           {project.description && (
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+            <p className="mt-1 text-sm text-app-muted max-w-2xl">
               {project.description}
             </p>
           )}
@@ -246,7 +246,7 @@ function ProjectBoardContent({
           <button
             type="button"
             onClick={layoutCtx.openMembersModal}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-app-elevated px-3 py-2 text-sm font-medium text-app-secondary hover:text-app-primary transition-colors"
           >
             <Users className="h-4 w-4" />
             Members
@@ -256,7 +256,7 @@ function ProjectBoardContent({
             <button
               type="button"
               onClick={() => setMeetingModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 hover:bg-indigo-100 dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-950"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-violet-500/12 px-3 py-2 text-sm font-medium text-app-ai hover:bg-violet-500/20 transition-colors"
             >
               <Sparkles className="h-4 w-4" />
               Meeting Notes AI
@@ -268,7 +268,7 @@ function ProjectBoardContent({
               <button
                 type="button"
                 onClick={() => setEditProjectOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-app-elevated px-3 py-2 text-sm font-medium text-app-secondary hover:text-app-primary transition-colors"
               >
                 <Edit3 className="h-4 w-4" />
                 Edit Project
@@ -276,7 +276,7 @@ function ProjectBoardContent({
               <button
                 type="button"
                 onClick={() => openNewTaskModal('TODO')}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 shadow-sm"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90 shadow-sm transition-all"
               >
                 <Plus className="h-4 w-4" />
                 New Task
@@ -287,18 +287,18 @@ function ProjectBoardContent({
       </div>
 
       {/* View Mode Switcher */}
-      <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
-        <div className="flex gap-1">
+      <div className="flex items-center justify-between border-b border-app-subtle overflow-x-auto no-scrollbar">
+        <div className="flex gap-1 whitespace-nowrap">
           <button
             type="button"
             onClick={() => {
               setViewMode('board');
               setPage(1);
             }}
-            className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 border-b-2 px-3 sm:px-4 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
               viewMode === 'board'
-                ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-app-primary text-app-primary'
+                : 'border-transparent text-app-muted hover:text-app-primary'
             }`}
           >
             <Kanban className="h-4 w-4" />
@@ -310,10 +310,10 @@ function ProjectBoardContent({
               setViewMode('list');
               setPage(1);
             }}
-            className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 border-b-2 px-3 sm:px-4 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
               viewMode === 'list'
-                ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-app-primary text-app-primary'
+                : 'border-transparent text-app-muted hover:text-app-primary'
             }`}
           >
             <List className="h-4 w-4" />
@@ -322,10 +322,10 @@ function ProjectBoardContent({
           <button
             type="button"
             onClick={() => setViewMode('activity')}
-            className={`inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-2 border-b-2 px-3 sm:px-4 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
               viewMode === 'activity'
-                ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400'
-                : 'border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200'
+                ? 'border-app-primary text-app-primary'
+                : 'border-transparent text-app-muted hover:text-app-primary'
             }`}
           >
             <Activity className="h-4 w-4" />
@@ -336,9 +336,9 @@ function ProjectBoardContent({
 
       {/* Filters Toolbar (Board & List views) */}
       {viewMode !== 'activity' && (
-        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 lg:flex-row lg:items-center dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-col gap-3 rounded-xl surface-card p-3.5 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-app-muted" />
             <input
               type="text"
               value={search}
@@ -347,7 +347,7 @@ function ProjectBoardContent({
                 setPage(1);
               }}
               placeholder="Search tasks by title or description..."
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pl-9 pr-3 text-sm text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:focus:bg-slate-800"
+              className="w-full rounded-lg bg-app-elevated py-2 pl-9 pr-3 text-sm text-app-primary placeholder:text-app-muted focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
             />
           </div>
 
@@ -358,7 +358,7 @@ function ProjectBoardContent({
               setStatusFilter(e.target.value as TaskStatus | '');
               setPage(1);
             }}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="rounded-lg bg-app-elevated px-3 py-2 text-sm text-app-primary focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
           >
             <option value="">All Statuses</option>
             <option value="TODO">To Do</option>
@@ -373,7 +373,7 @@ function ProjectBoardContent({
               setPriorityFilter(e.target.value as TaskPriority | '');
               setPage(1);
             }}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="rounded-lg bg-app-elevated px-3 py-2 text-sm text-app-primary focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
           >
             <option value="">All Priorities</option>
             <option value="URGENT">Urgent</option>
@@ -389,7 +389,7 @@ function ProjectBoardContent({
               setAssigneeFilter(e.target.value);
               setPage(1);
             }}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="rounded-lg bg-app-elevated px-3 py-2 text-sm text-app-primary focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
           >
             <option value="">All Assignees</option>
             {members.map((m) => (
@@ -399,7 +399,7 @@ function ProjectBoardContent({
             ))}
           </select>
 
-          <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700 cursor-pointer select-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <label className="inline-flex items-center gap-2 rounded-lg bg-app-elevated px-3 py-2 text-sm text-app-secondary cursor-pointer select-none">
             <input
               type="checkbox"
               checked={overdueOnly}
@@ -407,7 +407,7 @@ function ProjectBoardContent({
                 setOverdueOnly(e.target.checked);
                 setPage(1);
               }}
-              className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+              className="rounded accent-indigo-500"
             />
             Overdue only
           </label>
@@ -442,7 +442,7 @@ function ProjectBoardContent({
       )}
 
       {viewMode === 'list' && (
-        <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl surface-card overflow-hidden">
           {isLoadingTasks ? (
             <div className="p-5 space-y-3">
               <Skeleton className="h-10 w-full" />
@@ -450,13 +450,13 @@ function ProjectBoardContent({
               <Skeleton className="h-10 w-full" />
             </div>
           ) : tasks.length === 0 ? (
-            <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="p-10 text-center text-sm text-app-muted">
               No tasks match your current filters.
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800 text-sm">
-                <thead className="bg-slate-50 dark:bg-slate-800/70 text-left text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <table className="min-w-full divide-y divide-app-subtle text-sm">
+                <thead className="bg-app-elevated text-left text-xs font-semibold uppercase tracking-wider text-app-muted">
                   <tr>
                     <th className="px-4 py-3">Task</th>
                     <th className="px-4 py-3">Status</th>
@@ -466,7 +466,7 @@ function ProjectBoardContent({
                     <th className="px-4 py-3">Files</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900">
+                <tbody className="divide-y divide-app-subtle bg-app-surface">
                   {tasks.map((task) => {
                     const attachmentCount = Array.isArray(task.attachments)
                       ? task.attachments.length
@@ -478,9 +478,9 @@ function ProjectBoardContent({
                           setSelectedTask(task);
                           setTaskModalOpen(true);
                         }}
-                        className="cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors"
+                        className="cursor-pointer hover:bg-app-elevated transition-colors"
                       >
-                        <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">
+                        <td className="px-4 py-3 font-medium text-app-primary">
                           {task.title}
                         </td>
                         <td className="px-4 py-3">
@@ -497,13 +497,13 @@ function ProjectBoardContent({
                             {task.priority}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-slate-600 dark:text-slate-300">
+                        <td className="px-4 py-3 text-app-secondary">
                           {task.assignee?.name ?? 'Unassigned'}
                         </td>
-                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400">
+                        <td className="px-4 py-3 text-app-muted">
                           {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : '—'}
                         </td>
-                        <td className="px-4 py-3 text-slate-500 dark:text-slate-400">
+                        <td className="px-4 py-3 text-app-muted">
                           {attachmentCount > 0 ? (
                             <span className="inline-flex items-center gap-1">
                               <Paperclip className="h-3.5 w-3.5" />
@@ -522,7 +522,7 @@ function ProjectBoardContent({
           )}
 
           {/* Pagination Footer */}
-          <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-300">
+          <div className="flex items-center justify-between border-t border-app-subtle bg-app-elevated px-4 py-3 text-xs text-app-secondary">
             <span>
               Page {pagination.page} of {pagination.totalPages} ({pagination.total} tasks)
             </span>
@@ -531,7 +531,7 @@ function ProjectBoardContent({
                 type="button"
                 disabled={pagination.page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 font-medium hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1 rounded-md border border-app-subtle bg-app-surface px-2.5 py-1.5 font-medium hover:bg-app-elevated disabled:opacity-40"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 Prev
@@ -540,7 +540,7 @@ function ProjectBoardContent({
                 type="button"
                 disabled={pagination.page >= pagination.totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 font-medium hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1 rounded-md border border-app-subtle bg-app-surface px-2.5 py-1.5 font-medium hover:bg-app-elevated disabled:opacity-40"
               >
                 Next
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -551,12 +551,12 @@ function ProjectBoardContent({
       )}
 
       {viewMode === 'activity' && (
-        <div className="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden dark:border-slate-800 dark:bg-slate-900">
-          <div className="border-b border-slate-200 px-5 py-4 dark:border-slate-800">
-            <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+        <div className="rounded-xl surface-card overflow-hidden">
+          <div className="border-b border-app-subtle px-5 py-4">
+            <h3 className="text-base font-semibold text-app-primary">
               Project Activity History
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-app-muted">
               Chronological audit log of task changes, comments, and attachments
             </p>
           </div>
@@ -568,23 +568,23 @@ function ProjectBoardContent({
               <Skeleton className="h-12 w-full" />
             </div>
           ) : !activityResponse || activityResponse.activities.length === 0 ? (
-            <div className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">
+            <div className="p-8 text-center text-sm text-app-muted">
               No activity recorded in this project yet.
             </div>
           ) : (
-            <ul className="divide-y divide-slate-100 dark:divide-slate-800">
+            <ul className="divide-y divide-app-subtle">
               {activityResponse.activities.map((item) => (
                 <li
                   key={item.id}
                   className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div>
-                    <p className="text-sm text-slate-800 dark:text-slate-200">{item.summary}</p>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-sm text-app-primary">{item.summary}</p>
+                    <p className="text-xs text-app-muted">
                       {new Date(item.createdAt).toLocaleString()}
                     </p>
                   </div>
-                  <span className="w-fit rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="w-fit rounded-full bg-app-elevated border border-app-subtle px-2.5 py-0.5 text-[11px] font-semibold text-app-secondary">
                     {item.action}
                   </span>
                 </li>
@@ -593,7 +593,7 @@ function ProjectBoardContent({
           )}
 
           {activityResponse && activityResponse.pagination.totalPages > 1 && (
-            <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-5 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-300">
+            <div className="flex items-center justify-between border-t border-app-subtle bg-app-elevated px-5 py-3 text-xs text-app-secondary">
               <span>
                 Page {activityResponse.pagination.page} of{' '}
                 {activityResponse.pagination.totalPages}
@@ -603,7 +603,7 @@ function ProjectBoardContent({
                   type="button"
                   disabled={activityResponse.pagination.page <= 1}
                   onClick={() => setActivityPage((p) => Math.max(1, p - 1))}
-                  className="rounded border border-slate-200 bg-white px-2.5 py-1 hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
+                  className="rounded border border-app-subtle bg-app-surface px-2.5 py-1 hover:bg-app-elevated disabled:opacity-40"
                 >
                   Prev
                 </button>
@@ -613,7 +613,7 @@ function ProjectBoardContent({
                     activityResponse.pagination.page >= activityResponse.pagination.totalPages
                   }
                   onClick={() => setActivityPage((p) => p + 1)}
-                  className="rounded border border-slate-200 bg-white px-2.5 py-1 hover:bg-slate-100 disabled:opacity-40 dark:border-slate-700 dark:bg-slate-900"
+                  className="rounded border border-app-subtle bg-app-surface px-2.5 py-1 hover:bg-app-elevated disabled:opacity-40"
                 >
                   Next
                 </button>

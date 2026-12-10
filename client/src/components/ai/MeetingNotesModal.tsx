@@ -91,7 +91,7 @@ export function MeetingNotesModal({
           <div className="flex items-center justify-between">
             <label
               htmlFor="meeting-notes"
-              className="text-sm font-medium text-slate-700 dark:text-slate-300"
+              className="text-sm font-medium text-app-secondary"
             >
               Paste raw meeting notes
             </label>
@@ -99,10 +99,10 @@ export function MeetingNotesModal({
               type="button"
               onClick={() =>
                 setNotes(
-                  'Sprint sync: Priya confirmed the campus notice board UI must wrap up by Friday. Amit will fix overdue layout bugs and add mobile breakpoints. Sneha is finalizing the Gemini chatbot prompt guardrails by next Tuesday. Team decided to freeze schema changes until demo day.'
+                  'Sprint sync: Priya confirmed the Q3 release board UI must wrap up by Friday. Amit will fix overdue layout bugs and add mobile breakpoints. Sneha is finalizing AI prompt guardrails by next Tuesday. Team decided to freeze schema changes until launch.'
                 )
               }
-              className="text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+              className="text-xs font-medium text-app-ai hover:underline"
             >
               Insert sample notes
             </button>
@@ -116,14 +116,14 @@ export function MeetingNotesModal({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Paste standup or sprint planning notes here..."
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary placeholder:text-app-muted focus:border-app-strong focus:outline-none"
           />
 
           <div className="flex justify-end">
             <button
               type="submit"
               disabled={summarizeMutation.isPending || notes.trim().length < 10}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90 disabled:opacity-60 transition-all"
             >
               <Sparkles className="h-4 w-4" />
               {summarizeMutation.isPending ? 'Analyzing notes...' : 'Extract Decisions & Tasks'}
@@ -132,23 +132,23 @@ export function MeetingNotesModal({
         </form>
 
         {result && (
-          <div className="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-4">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <div className="space-y-4 border-t border-app-subtle pt-4">
+            <div className="rounded-xl border border-app-subtle bg-app-elevated p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-app-ai">
                 <FileText className="h-4 w-4" />
                 Summary ({result.provider})
               </div>
-              <p className="mt-1.5 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+              <p className="mt-1.5 text-sm text-app-secondary leading-relaxed">
                 {result.summary}
               </p>
             </div>
 
             {result.decisions.length > 0 && (
               <div>
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-white mb-2">
+                <h4 className="text-sm font-semibold text-app-primary mb-2">
                   Key Decisions
                 </h4>
-                <ul className="list-disc pl-5 space-y-1 text-sm text-slate-700 dark:text-slate-300">
+                <ul className="list-disc pl-5 space-y-1 text-sm text-app-secondary">
                   {result.decisions.map((decision, i) => (
                     <li key={i}>{decision}</li>
                   ))}
@@ -158,18 +158,18 @@ export function MeetingNotesModal({
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <h4 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h4 className="text-sm font-semibold text-app-primary">
                   Suggested Action Items ({result.actionItems.length})
                 </h4>
                 {!canCreateTasks && (
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
+                  <span className="text-xs text-app-muted">
                     Only Admins / Project Managers can approve &amp; create tasks.
                   </span>
                 )}
               </div>
 
               {result.actionItems.length === 0 ? (
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-app-muted">
                   No action items detected.
                 </p>
               ) : (
@@ -179,28 +179,28 @@ export function MeetingNotesModal({
                     return (
                       <li
                         key={idx}
-                        className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-800"
+                        className="flex flex-col gap-3 rounded-xl border border-app-subtle bg-app-elevated p-3.5 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="space-y-1 min-w-0">
-                          <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                          <p className="text-sm font-semibold text-app-primary">
                             {item.title}
                           </p>
                           {item.description && (
-                            <p className="text-xs text-slate-600 dark:text-slate-300">
+                            <p className="text-xs text-app-secondary">
                               {item.description}
                             </p>
                           )}
-                          <div className="flex flex-wrap gap-2 text-[11px] text-slate-500 dark:text-slate-300">
-                            <span className="rounded bg-slate-100 px-2 py-0.5 font-medium dark:bg-slate-700">
+                          <div className="flex flex-wrap gap-2 text-[11px] text-app-muted">
+                            <span className="rounded bg-app-surface border border-app-subtle px-2 py-0.5 font-medium text-app-secondary">
                               Priority: {item.suggestedPriority}
                             </span>
                             {item.suggestedAssigneeName && (
-                              <span className="rounded bg-indigo-50 px-2 py-0.5 font-medium text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                              <span className="rounded bg-violet-500/10 border border-violet-500/20 px-2 py-0.5 font-medium text-app-ai">
                                 Suggested: {item.suggestedAssigneeName}
                               </span>
                             )}
                             {item.suggestedDueDate && (
-                              <span className="rounded bg-amber-50 px-2 py-0.5 font-medium text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                              <span className="rounded bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 font-medium text-amber-600 dark:text-amber-300">
                                 Due: {item.suggestedDueDate}
                               </span>
                             )}
@@ -212,10 +212,10 @@ export function MeetingNotesModal({
                             type="button"
                             disabled={isCreated || createTaskMutation.isPending}
                             onClick={() => createTaskMutation.mutate({ item, index: idx })}
-                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+                            className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
                               isCreated
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60'
+                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                                : 'bg-app-accent text-app-accent-fg hover:opacity-90 disabled:opacity-60'
                             }`}
                           >
                             {isCreated ? (

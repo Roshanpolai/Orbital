@@ -39,26 +39,26 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           <div
             key={toast.id}
             role="alert"
-            className={`pointer-events-auto flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg text-sm bg-white dark:bg-slate-900 ${
+            className={`pointer-events-auto flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg text-sm bg-app-surface ${
               toast.type === 'success'
-                ? 'border-emerald-200 text-emerald-900 dark:border-emerald-800 dark:text-emerald-200'
+                ? 'border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
                 : toast.type === 'error'
-                  ? 'border-red-200 text-red-900 dark:border-red-800 dark:text-red-200'
-                  : 'border-indigo-200 text-slate-900 dark:border-indigo-800 dark:text-slate-100'
+                  ? 'border-red-500/30 text-red-700 dark:text-red-300'
+                  : 'border-app-strong text-app-primary'
             }`}
           >
             {toast.type === 'success' && (
-              <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+              <CheckCircle2 className="h-5 w-5 text-emerald-500 shrink-0 mt-0.5" />
             )}
             {toast.type === 'error' && (
-              <AlertCircle className="h-5 w-5 text-red-600 shrink-0 mt-0.5" />
+              <AlertCircle className="h-5 w-5 text-red-500 shrink-0 mt-0.5" />
             )}
-            {toast.type === 'info' && <Info className="h-5 w-5 text-indigo-600 shrink-0 mt-0.5" />}
+            {toast.type === 'info' && <Info className="h-5 w-5 text-app-ai shrink-0 mt-0.5" />}
             <p className="flex-1 leading-snug">{toast.message}</p>
             <button
               type="button"
               onClick={() => removeToast(toast.id)}
-              className="text-slate-400 hover:text-slate-600"
+              className="text-app-muted hover:text-app-primary"
               aria-label="Close notification"
             >
               <X className="h-4 w-4" />

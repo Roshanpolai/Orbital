@@ -102,10 +102,10 @@ export function MembersModal({ open, onClose, workspace }: MembersModalProps) {
         {isAdmin && (
           <form
             onSubmit={handleInvite}
-            className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3 dark:border-slate-700 dark:bg-slate-800"
+            className="rounded-xl border border-app-subtle bg-app-elevated p-4 space-y-3"
           >
-            <div className="flex items-center gap-2 text-sm font-semibold text-slate-800 dark:text-slate-100">
-              <UserPlus className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-app-primary">
+              <UserPlus className="h-4 w-4 text-app-ai" />
               Invite Team Member
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
@@ -115,12 +115,12 @@ export function MembersModal({ open, onClose, workspace }: MembersModalProps) {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="teammate@example.com"
-                className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                className="flex-1 rounded-lg border border-app-subtle bg-app-surface px-3 py-2 text-sm text-app-primary placeholder:text-app-muted focus:border-app-strong focus:outline-none"
               />
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as WorkspaceRole)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100"
+                className="rounded-lg border border-app-subtle bg-app-surface px-3 py-2 text-sm text-app-primary focus:border-app-strong focus:outline-none"
               >
                 {ROLE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -131,7 +131,7 @@ export function MembersModal({ open, onClose, workspace }: MembersModalProps) {
               <button
                 type="submit"
                 disabled={inviteMutation.isPending}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+                className="rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90 disabled:opacity-60 transition-all"
               >
                 {inviteMutation.isPending ? 'Inviting...' : 'Invite'}
               </button>
@@ -147,7 +147,7 @@ export function MembersModal({ open, onClose, workspace }: MembersModalProps) {
             <Skeleton className="h-14 w-full" />
           </div>
         ) : (
-          <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-700 dark:bg-slate-900">
+          <ul className="divide-y divide-app-subtle rounded-xl border border-app-subtle bg-app-surface">
             {members.map((member) => {
               const isOwner = workspace?.ownerId === member.userId;
               return (
@@ -156,19 +156,19 @@ export function MembersModal({ open, onClose, workspace }: MembersModalProps) {
                   className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-app-elevated border border-app-subtle text-xs font-bold text-app-primary">
                       {member.user.name.slice(0, 2).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
+                      <p className="truncate text-sm font-medium text-app-primary">
                         {member.user.name}
                         {isOwner && (
-                          <span className="ml-2 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          <span className="ml-2 rounded bg-app-elevated border border-app-subtle px-1.5 py-0.5 text-[10px] font-semibold text-app-secondary">
                             OWNER
                           </span>
                         )}
                       </p>
-                      <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                      <p className="truncate text-xs text-app-muted">
                         {member.user.email}
                       </p>
                     </div>
@@ -187,7 +187,7 @@ export function MembersModal({ open, onClose, workspace }: MembersModalProps) {
                               nextRole: e.target.value as WorkspaceRole,
                             })
                           }
-                          className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          className="rounded-lg border border-app-subtle bg-app-elevated px-2.5 py-1.5 text-xs font-medium text-app-primary focus:border-app-strong focus:outline-none"
                         >
                           {ROLE_OPTIONS.map((opt) => (
                             <option key={opt.value} value={opt.value}>
@@ -203,15 +203,15 @@ export function MembersModal({ open, onClose, workspace }: MembersModalProps) {
                             }
                           }}
                           disabled={removeMutation.isPending}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50 dark:hover:text-rose-400"
+                          className="rounded-lg p-1.5 text-app-muted hover:bg-rose-500/10 hover:text-rose-500 transition-colors"
                           title="Remove member"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                        <Shield className="h-3 w-3 text-indigo-600 dark:text-indigo-400" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-app-elevated border border-app-subtle px-2.5 py-1 text-xs font-medium text-app-secondary">
+                        <Shield className="h-3 w-3 text-app-ai" />
                         {member.role}
                       </span>
                     )}

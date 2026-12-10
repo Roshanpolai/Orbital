@@ -8,6 +8,7 @@ import { uploadSingleAttachment } from '../middleware/upload.middleware';
 import { validate } from '../middleware/validate.middleware';
 import {
   activityQuerySchema,
+  attachmentParamsSchema,
   commentsQuerySchema,
   createCommentSchema,
   createTaskSchema,
@@ -77,6 +78,14 @@ router.post(
   requireTaskRole(contributorRoles),
   uploadSingleAttachment,
   commentController.uploadAttachment
+);
+
+router.get(
+  '/:id/attachments/:filename',
+  authenticate,
+  validate({ params: attachmentParamsSchema }),
+  requireTaskRole(allRoles),
+  commentController.downloadAttachment
 );
 
 router.get(

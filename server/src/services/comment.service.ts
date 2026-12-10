@@ -1,6 +1,9 @@
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/prisma';
+import { UPLOADS_DIR } from '../middleware/upload.middleware';
 import { AppError } from '../utils/appError';
 import { invalidateProjectCache } from '../utils/cache';
 import { recordActivity } from './activity.service';
@@ -208,7 +211,7 @@ export async function addTaskAttachment(
     filename: file.filename,
     mimeType: file.mimetype,
     size: file.size,
-    url: `/api/uploads/${file.filename}`,
+    url: `/api/tasks/${taskId}/attachments/${file.filename}`,
     uploadedById: uploaderId,
     uploadedByName: uploaderName,
     createdAt: new Date().toISOString(),
@@ -263,4 +266,37 @@ export async function addTaskAttachment(
   });
 
   return { attachment: newAttachment, task: updatedTask };
+}
+
+export async function getTaskAttachmentFile(taskId: string, rawFilename: string) {
+  const safeFilename = path.basename(rawFilename);
+
+  const task = await prisma.task.findUnique({
+    where: { id: taskId },
+    select: { id: true, attachments: true },
+  });
+
+  if (!task) {
+    throw new AppError(404, 'TASK_NOT_FOUND', 'Task not found');
+  }
+
+  const attachments = Array.isArray(task.attachments)
+    ? (task.attachments as unknown as TaskAttachment[])
+    : [];
+
+  const matched = attachments.find((a) => a.filename === safeFilename);
+  if (!matched) {
+    throw new AppError(404, 'ATTACHMENT_NOT_FOUND', 'Attachment not found on this task');
+  }
+
+  const filePath = path.resolve(UPLOADS_DIR, safeFilename);
+  if (!filePath.startsWith(UPLOADS_DIR) || !fs.existsSync(filePath)) {
+    throw new AppError(404, 'ATTACHMENT_NOT_FOUND', 'Attachment file no longer exists on disk');
+  }
+
+  return {
+    filePath,
+    originalName: matched.originalName,
+    mimeType: matched.mimeType,
+  };
 }

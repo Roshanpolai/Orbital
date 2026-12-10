@@ -33,12 +33,12 @@ export function PasswordInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 pr-10 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-400"
+        className="w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 pr-10 text-sm text-app-primary placeholder-app-muted focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
       />
       <button
         type="button"
         onClick={() => setVisible((prev) => !prev)}
-        className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+        className="absolute inset-y-0 right-0 flex items-center pr-3 text-app-muted hover:text-app-primary transition-colors"
         aria-label={visible ? 'Hide password' : 'Show password'}
         title={visible ? 'Hide password' : 'Show password'}
       >

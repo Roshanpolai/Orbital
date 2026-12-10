@@ -47,7 +47,12 @@ export async function login(req: Request, res: Response, next: NextFunction) {
   }
 }
 
-export async function logout(_req: Request, res: Response) {
+export async function logout(req: Request, res: Response) {
+  const token = req.cookies?.[REFRESH_COOKIE_NAME] as string | undefined;
+  if (token) {
+    await authService.revokeRefreshToken(token);
+  }
+
   res.clearCookie(REFRESH_COOKIE_NAME, {
     httpOnly: true,
     sameSite: 'lax',

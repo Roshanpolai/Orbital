@@ -102,7 +102,7 @@ export function AppLayout({ title, children }: AppLayoutProps) {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors">
+    <div className="flex min-h-screen bg-app-base transition-colors">
       {/* Desktop Sidebar */}
       <div className="hidden md:flex">
         <Sidebar
@@ -126,14 +126,15 @@ export function AppLayout({ title, children }: AppLayoutProps) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 flex md:hidden">
+        <div className="fixed inset-0 z-50 flex md:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40"
+            className="fixed inset-0 bg-black/60 backdrop-blur-[2px]"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative z-50 flex">
+          <div className="relative z-50 flex max-w-[82vw]">
             <Sidebar
               collapsed={false}
+              isMobileDrawer
               onToggleCollapse={() => setMobileMenuOpen(false)}
               workspaces={workspaces}
               selectedWorkspaceId={activeWorkspaceId}
@@ -167,13 +168,13 @@ export function AppLayout({ title, children }: AppLayoutProps) {
       )}
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col min-w-0">
+      <div className="flex flex-1 flex-col min-w-0 overflow-x-hidden">
         <Header
           title={title}
           user={user}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 p-3.5 sm:p-6 lg:p-8">
           {children({
             workspaces,
             selectedWorkspace,

@@ -3,17 +3,19 @@ import {
   ChevronLeft,
   ChevronRight,
   FolderKanban,
+  Kanban,
   LayoutDashboard,
   Plus,
   SlidersHorizontal,
-  Sparkles,
   Users,
+  X,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { Project, Workspace } from '../../types';
 
 interface SidebarProps {
   collapsed: boolean;
+  isMobileDrawer?: boolean;
   onToggleCollapse: () => void;
   workspaces: Workspace[];
   selectedWorkspaceId: string | null;
@@ -29,6 +31,7 @@ interface SidebarProps {
 
 export function Sidebar({
   collapsed,
+  isMobileDrawer = false,
   onToggleCollapse,
   workspaces,
   selectedWorkspaceId,
@@ -49,19 +52,19 @@ export function Sidebar({
 
   return (
     <aside
-      className={`flex flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 transition-all duration-200 ${
-        collapsed ? 'w-[72px]' : 'w-60'
+      className={`flex h-full flex-col border-r border-app-subtle bg-app-sidebar transition-all duration-200 ${
+        isMobileDrawer ? 'w-72 max-w-[82vw]' : collapsed ? 'w-[72px]' : 'w-60'
       }`}
     >
       {/* Brand */}
-      <div className="flex h-16 items-center justify-between px-4 border-b border-slate-100 dark:border-slate-800/80">
+      <div className="flex h-16 items-center justify-between px-4 border-b border-app-subtle">
         <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm">
-            <Sparkles className="h-4 w-4" />
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-app-accent text-app-accent-fg shadow-sm">
+            <Kanban className="h-4 w-4" />
           </div>
           {!collapsed && (
-            <span className="truncate text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              TeamFlow <span className="text-indigo-600 dark:text-indigo-400">AI</span>
+            <span className="truncate text-base font-bold tracking-tight text-app-primary">
+              Kanbrix
             </span>
           )}
         </Link>
@@ -69,10 +72,17 @@ export function Sidebar({
         <button
           type="button"
           onClick={onToggleCollapse}
-          className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="rounded-md p-1.5 text-app-muted hover:bg-app-elevated hover:text-app-primary"
+          title={isMobileDrawer ? 'Close menu' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          aria-label={isMobileDrawer ? 'Close navigation menu' : collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
         >
-          {collapsed ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+          {isMobileDrawer ? (
+            <X className="h-4 w-4" />
+          ) : collapsed ? (
+            <ChevronRight className="h-4 w-4" />
+          ) : (
+            <ChevronLeft className="h-4 w-4" />
+          )}
         </button>
       </div>
 
@@ -86,7 +96,7 @@ export function Sidebar({
               value={selectedWorkspaceId ?? ''}
               onChange={(e) => onSelectWorkspace(e.target.value)}
               disabled={workspaces.length === 0}
-              className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm font-medium text-slate-800 focus:border-indigo-500 focus:outline-none dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-100"
+              className="w-full min-w-0 rounded-lg bg-app-elevated px-2.5 py-2 text-sm font-medium text-app-primary focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
             >
               {workspaces.length === 0 ? (
                 <option value="">No workspaces yet</option>
@@ -101,7 +111,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={onOpenCreateWorkspace}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-indigo-500 dark:hover:text-indigo-400"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-app-elevated text-app-secondary hover:text-app-primary transition-colors"
               title="Create new workspace"
             >
               <Plus className="h-4 w-4" />
@@ -109,7 +119,7 @@ export function Sidebar({
           </div>
         ) : (
           <div
-            className="flex h-9 w-full items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-indigo-600 dark:bg-slate-800 dark:text-indigo-400"
+            className="flex h-9 w-full items-center justify-center rounded-lg bg-app-elevated text-xs font-bold text-app-primary"
             title={activeWorkspace?.name || 'No Workspace'}
           >
             {activeWorkspace ? activeWorkspace.name.slice(0, 2).toUpperCase() : '--'}
@@ -124,8 +134,8 @@ export function Sidebar({
             to="/dashboard"
             className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
               location.pathname === '/dashboard'
-                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                ? 'bg-app-elevated text-app-primary font-semibold'
+                : 'text-app-secondary hover:bg-app-elevated/70 hover:text-app-primary'
             }`}
           >
             <LayoutDashboard className="h-4 w-4 shrink-0" />
@@ -136,8 +146,8 @@ export function Sidebar({
             to="/analytics"
             className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
               location.pathname === '/analytics'
-                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300'
-                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                ? 'bg-app-elevated text-app-primary font-semibold'
+                : 'text-app-secondary hover:bg-app-elevated/70 hover:text-app-primary'
             }`}
           >
             <BarChart3 className="h-4 w-4 shrink-0" />
@@ -148,7 +158,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={onOpenMembersModal}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white transition-colors"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-app-secondary hover:bg-app-elevated/70 hover:text-app-primary transition-colors"
             >
               <Users className="h-4 w-4 shrink-0" />
               {!collapsed && <span>Team</span>}
@@ -159,7 +169,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={onOpenWorkspaceSettings}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white transition-colors"
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-app-secondary hover:bg-app-elevated/70 hover:text-app-primary transition-colors"
             >
               <SlidersHorizontal className="h-4 w-4 shrink-0" />
               {!collapsed && <span>Workspace Settings</span>}
@@ -171,14 +181,14 @@ export function Sidebar({
         {!collapsed && activeWorkspace && (
           <div>
             <div className="flex items-center justify-between px-3 mb-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-app-muted">
                 Projects
               </p>
               {canManageProjects && (
                 <button
                   type="button"
                   onClick={onOpenCreateProject}
-                  className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-indigo-600 dark:hover:bg-slate-800 dark:hover:text-indigo-400"
+                  className="rounded p-1 text-app-muted hover:bg-app-elevated hover:text-app-primary"
                   title="Create new project"
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -187,7 +197,7 @@ export function Sidebar({
             </div>
 
             {projects.length === 0 ? (
-              <p className="px-3 text-xs text-slate-400">No projects yet</p>
+              <p className="px-3 text-xs text-app-muted">No projects yet</p>
             ) : (
               <ul className="space-y-1">
                 {projects.map((project) => {
@@ -200,8 +210,8 @@ export function Sidebar({
                         onClick={() => onSelectProject(project.id)}
                         className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                           isActive
-                            ? 'bg-indigo-600 text-white font-medium shadow-sm'
-                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                            ? 'bg-app-accent text-app-accent-fg font-medium shadow-sm'
+                            : 'text-app-secondary hover:bg-app-elevated/70 hover:text-app-primary'
                         }`}
                       >
                         <FolderKanban className="h-4 w-4 shrink-0 opacity-85" />
@@ -209,8 +219,8 @@ export function Sidebar({
                         <span
                           className={`rounded-full px-1.5 py-0.5 text-[11px] ${
                             isActive
-                              ? 'bg-white/20 text-white'
-                              : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
+                              ? 'bg-black/15 dark:bg-white/15'
+                              : 'bg-app-elevated text-app-muted'
                           }`}
                         >
                           {project.taskCount}

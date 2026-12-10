@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Bell,
   CheckCheck,
@@ -9,6 +8,7 @@ import {
   Menu,
   Settings,
 } from 'lucide-react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   fetchNotificationsApi,
@@ -84,20 +84,20 @@ export function Header({ title, user, onOpenMobileMenu }: HeaderProps) {
   const unreadCount = notificationsData?.unreadCount ?? 0;
 
   return (
-    <header className="flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex items-center gap-3">
+    <header className="flex h-16 shrink-0 items-center justify-between border-b border-app-subtle bg-app-surface px-3 sm:px-6">
+      <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileMenu}
-          className="rounded-md p-2 text-slate-600 hover:bg-slate-100 md:hidden dark:text-slate-300 dark:hover:bg-slate-800"
+          className="rounded-md p-2 text-app-secondary hover:bg-app-elevated md:hidden shrink-0"
           aria-label="Open navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h1>
+        <h1 className="truncate text-base sm:text-lg font-semibold text-app-primary">{title}</h1>
       </div>
 
-      <div className="flex items-center gap-2.5">
+      <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
         <ThemeToggle />
 
         {/* Live Notification Bell */}
@@ -108,21 +108,21 @@ export function Header({ title, user, onOpenMobileMenu }: HeaderProps) {
               setBellOpen((prev) => !prev);
               setUserMenuOpen(false);
             }}
-            className="relative rounded-full border border-slate-200 bg-slate-50 p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white transition-colors"
+            className="relative rounded-lg bg-app-elevated p-2 text-app-secondary hover:text-app-primary transition-colors"
             aria-label="Notifications"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-indigo-600 px-1 text-[10px] font-bold text-white">
+              <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[var(--accent-ai)] px-1 text-[10px] font-bold text-white">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
           </button>
 
           {bellOpen && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl border border-slate-200 bg-white shadow-xl z-40 overflow-hidden dark:border-slate-700 dark:bg-slate-900">
-              <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-                <span className="text-sm font-semibold text-slate-900 dark:text-white">
+            <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-96 rounded-xl surface-card shadow-2xl z-50 overflow-hidden">
+              <div className="flex items-center justify-between border-b border-app-subtle px-4 py-3">
+                <span className="text-sm font-semibold text-app-primary">
                   Notifications ({unreadCount} unread)
                 </span>
                 {unreadCount > 0 && (
@@ -130,7 +130,7 @@ export function Header({ title, user, onOpenMobileMenu }: HeaderProps) {
                     type="button"
                     onClick={() => markAllMutation.mutate()}
                     disabled={markAllMutation.isPending}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-app-secondary hover:text-app-primary"
                   >
                     <CheckCheck className="h-3.5 w-3.5" />
                     Mark all read
@@ -138,9 +138,9 @@ export function Header({ title, user, onOpenMobileMenu }: HeaderProps) {
                 )}
               </div>
 
-              <div className="max-h-80 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+              <div className="max-h-80 overflow-y-auto divide-y divide-app-subtle">
                 {notifications.length === 0 ? (
-                  <div className="px-4 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+                  <div className="px-4 py-8 text-center text-xs text-app-muted">
                     You&apos;re all caught up! No notifications yet.
                   </div>
                 ) : (
@@ -151,25 +151,21 @@ export function Header({ title, user, onOpenMobileMenu }: HeaderProps) {
                       onClick={() => {
                         if (!n.isRead) markOneMutation.mutate(n.id);
                       }}
-                      className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 ${
-                        n.isRead
-                          ? 'bg-white dark:bg-slate-900'
-                          : 'bg-indigo-50/40 dark:bg-indigo-950/30'
+                      className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-app-elevated/60 ${
+                        n.isRead ? 'bg-app-surface' : 'bg-app-elevated/40'
                       }`}
                     >
                       <span
                         className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                          n.isRead ? 'bg-transparent' : 'bg-indigo-600 dark:bg-indigo-400'
+                          n.isRead ? 'bg-transparent' : 'bg-[var(--accent-ai)]'
                         }`}
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">
-                          {n.title}
-                        </p>
-                        <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300 leading-snug">
+                        <p className="text-xs font-semibold text-app-primary">{n.title}</p>
+                        <p className="mt-0.5 text-xs text-app-secondary leading-snug">
                           {n.message}
                         </p>
-                        <p className="mt-1 text-[10px] text-slate-400">
+                        <p className="mt-1 text-[10px] text-app-muted">
                           {new Date(n.createdAt).toLocaleString()}
                         </p>
                       </div>
@@ -189,54 +185,52 @@ export function Header({ title, user, onOpenMobileMenu }: HeaderProps) {
               setUserMenuOpen((prev) => !prev);
               setBellOpen(false);
             }}
-            className="flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 py-1 pl-1 pr-2.5 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-app-elevated py-1 pl-1.5 pr-2.5 hover:opacity-90 transition-opacity"
           >
             {user.avatarUrl ? (
               <img
                 src={user.avatarUrl}
                 alt={user.name}
-                className="h-7 w-7 rounded-full object-cover"
+                className="h-6 w-6 rounded-full object-cover"
               />
             ) : (
-              <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
+              <div className="flex h-6 w-6 items-center justify-center rounded-full bg-app-accent text-[11px] font-semibold text-app-accent-fg">
                 {initials}
               </div>
             )}
-            <span className="hidden text-sm font-medium text-slate-700 dark:text-slate-200 sm:inline">
+            <span className="hidden text-xs font-medium text-app-primary sm:inline">
               {user.name}
             </span>
-            <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
+            <ChevronDown className="h-3.5 w-3.5 text-app-muted" />
           </button>
 
           {userMenuOpen && (
-            <div className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-200 bg-white shadow-xl z-40 overflow-hidden dark:border-slate-700 dark:bg-slate-900">
-              <div className="border-b border-slate-100 px-4 py-3 dark:border-slate-800">
-                <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-                  {user.name}
-                </p>
-                <p className="truncate text-xs text-slate-500 dark:text-slate-400">{user.email}</p>
+            <div className="fixed right-3 top-16 sm:absolute sm:right-0 sm:top-auto sm:mt-2 w-56 rounded-xl surface-card shadow-2xl z-50 overflow-hidden">
+              <div className="border-b border-app-subtle px-4 py-3">
+                <p className="truncate text-sm font-semibold text-app-primary">{user.name}</p>
+                <p className="truncate text-xs text-app-muted">{user.email}</p>
               </div>
               <div className="p-1.5 space-y-0.5">
                 <Link
                   to="/profile"
                   onClick={() => setUserMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-app-secondary hover:bg-app-elevated hover:text-app-primary"
                 >
-                  <Settings className="h-4 w-4 text-slate-400" />
+                  <Settings className="h-4 w-4 text-app-muted" />
                   Profile Settings
                 </Link>
                 <Link
                   to="/"
                   onClick={() => setUserMenuOpen(false)}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-app-secondary hover:bg-app-elevated hover:text-app-primary"
                 >
-                  <Globe className="h-4 w-4 text-slate-400" />
+                  <Globe className="h-4 w-4 text-app-muted" />
                   Product Home
                 </Link>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40"
+                  className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-rose-500 hover:bg-rose-500/10"
                 >
                   <LogOut className="h-4 w-4" />
                   Sign out

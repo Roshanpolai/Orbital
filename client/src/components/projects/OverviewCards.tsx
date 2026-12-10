@@ -21,25 +21,25 @@ export function OverviewCards({
       label: 'Total Tasks',
       value: totalTasks,
       icon: ListTodo,
-      iconBg: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400',
+      iconColor: 'var(--text-primary)',
     },
     {
       label: 'Completed',
       value: completedTasks,
       icon: CheckCircle2,
-      iconBg: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400',
+      iconColor: 'var(--status-done)',
     },
     {
       label: 'In Progress',
       value: inProgressTasks,
       icon: Clock,
-      iconBg: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400',
+      iconColor: 'var(--status-progress)',
     },
     {
       label: 'Overdue',
       value: overdueTasks,
       icon: AlertTriangle,
-      iconBg: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400',
+      iconColor: 'var(--status-high)',
     },
   ];
 
@@ -49,7 +49,7 @@ export function OverviewCards({
         {cards.map((card) => (
           <div
             key={card.label}
-            className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-xl border border-app-subtle bg-app-surface p-5"
           >
             <Skeleton className="h-4 w-24 mb-3" />
             <Skeleton className="h-8 w-16" />
@@ -66,17 +66,15 @@ export function OverviewCards({
         return (
           <div
             key={card.label}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
+            className="rounded-xl surface-card p-5 transition-all"
           >
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                {card.label}
-              </span>
-              <div className={`flex h-9 w-9 items-center justify-center rounded-lg ${card.iconBg}`}>
-                <Icon className="h-5 w-5" />
+              <span className="text-sm font-medium text-app-muted">{card.label}</span>
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-app-elevated">
+                <Icon className="h-4 w-4" style={{ color: card.iconColor }} />
               </div>
             </div>
-            <p className="mt-3 text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <p className="mt-3 text-3xl font-bold tracking-tight text-app-primary">
               {card.value}
             </p>
           </div>

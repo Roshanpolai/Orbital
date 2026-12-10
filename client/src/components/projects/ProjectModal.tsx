@@ -91,7 +91,7 @@ function ProjectForm({
       <div>
         <label
           htmlFor="proj-name"
-          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          className="block text-sm font-medium text-app-secondary"
         >
           Project name
         </label>
@@ -103,14 +103,14 @@ function ProjectForm({
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="e.g. Mobile Companion App"
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+          className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary placeholder:text-app-muted focus:border-app-strong focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="proj-desc"
-          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          className="block text-sm font-medium text-app-secondary"
         >
           Description (optional)
         </label>
@@ -120,7 +120,7 @@ function ProjectForm({
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           placeholder="Brief goal or scope of this project"
-          className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+          className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary placeholder:text-app-muted focus:border-app-strong focus:outline-none"
         />
       </div>
 
@@ -128,7 +128,7 @@ function ProjectForm({
         <div>
           <label
             htmlFor="proj-status"
-            className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="block text-sm font-medium text-app-secondary"
           >
             Status
           </label>
@@ -136,7 +136,7 @@ function ProjectForm({
             id="proj-status"
             value={status}
             onChange={(e) => setStatus(e.target.value as ProjectStatus)}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+            className="mt-1 w-full rounded-lg border border-app-subtle bg-app-elevated px-3 py-2 text-sm text-app-primary focus:border-app-strong focus:outline-none"
           >
             <option value="ACTIVE">Active</option>
             <option value="COMPLETED">Completed</option>
@@ -151,7 +151,7 @@ function ProjectForm({
             type="button"
             onClick={handleDelete}
             disabled={deleteMutation.isPending}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-60 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-300"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-500/20 disabled:opacity-60"
           >
             <Trash2 className="h-4 w-4" />
             Delete
@@ -164,14 +164,14 @@ function ProjectForm({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+            className="rounded-lg border border-app-subtle px-4 py-2 text-sm font-medium text-app-secondary hover:bg-app-elevated"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saveMutation.isPending}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+            className="rounded-lg bg-app-accent px-4 py-2 text-sm font-semibold text-app-accent-fg hover:opacity-90 disabled:opacity-60 transition-all"
           >
             {saveMutation.isPending ? 'Saving...' : isEditing ? 'Save changes' : 'Create project'}
           </button>
